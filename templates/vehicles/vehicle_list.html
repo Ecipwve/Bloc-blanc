@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Véhicules — Garage Auto</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Gestion des véhicules</h1>
+    <nav>
+      <a href="{% url 'home' %}">Accueil</a>
+      <a href="{% url 'logout' %}">Se déconnecter</a>
+    </nav>
+  </header>
+  <main class="container">
+    <p>
+      <a class="btn" href="{% url 'vehicles:add' %}">+ Ajouter un véhicule</a>
+    </p>
+
+    {% if vehicles %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Marque</th>
+            <th>Modèle</th>
+            <th>Année</th>
+            <th>Kilométrage</th>
+            <th>Statut</th>
+            <th>VIN</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for v in vehicles %}
+          <tr>
+            <td>{{ v.make }}</td>
+            <td>{{ v.model }}</td>
+            <td>{{ v.year }}</td>
+            <td>{{ v.mileage }} km</td>
+            <td>{{ v.get_status_display }}</td>
+            <td>{{ v.vin }}</td>
+            <td class="actions">
+              <a href="{% url 'vehicles:edit' v.pk %}">Modifier</a>
+              <a class="danger" href="{% url 'vehicles:delete' v.pk %}">Supprimer</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+
+      {% if is_paginated %}
+        <nav class="pagination">
+          {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">Précédent</a>
+          {% endif %}
+          <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+          {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Suivant</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p>Aucun véhicule pour le moment.</p>
+    {% endif %}
+  </main>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
+
+

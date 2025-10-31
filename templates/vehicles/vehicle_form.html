@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if object %}Modifier{% else %}Ajouter{% endif %} un véhicule — Garage Auto</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>{% if object %}Modifier{% else %}Ajouter{% endif %} un véhicule</h1>
+    <nav>
+      <a href="{% url 'vehicles:list' %}">Véhicules</a>
+      <a href="{% url 'logout' %}">Se déconnecter</a>
+    </nav>
+  </header>
+  <main class="container">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-grid">
+        {{ form.as_p }}
+      </div>
+      <p>
+        <button class="btn" type="submit">Enregistrer</button>
+        <a class="btn secondary" href="{% url 'vehicles:list' %}">Annuler</a>
+      </p>
+    </form>
+  </main>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
+
+
